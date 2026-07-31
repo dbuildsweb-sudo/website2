@@ -3,6 +3,10 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Progressive enhancement: JS-only styles (scroll reveals, accordion,
+     multi-step booking) are scoped to .js so the page still renders in
+     full when scripts are blocked or fail to load. -->
+<script>document.documentElement.classList.add('js');</script>
 <title>Peregrin's Florist &amp; Decorative Service | Baton Rouge Floral Design &amp; Home Decor</title>
 <meta name="description" content="Peregrin's Florist &amp; Decorative Service is a Baton Rouge floral design and home decor studio on Highland Road. Weddings, events, everyday florals, sympathy tributes and interior styling — by consultation.">
 <meta name="theme-color" content="#FBFAF7">
@@ -161,9 +165,9 @@ button, input, select, textarea { font: inherit; color: inherit; }
 }
 .skip:focus { left: 12px; top: 12px; }
 
-/* ---------- reveal ---------- */
-.rv { opacity: 0; transform: translateY(22px); transition: opacity 0.85s var(--ease), transform 0.85s var(--ease); }
-.rv.in { opacity: 1; transform: none; }
+/* ---------- reveal (JS only — visible by default without it) ---------- */
+.js .rv { opacity: 0; transform: translateY(22px); transition: opacity 0.85s var(--ease), transform 0.85s var(--ease); }
+.js .rv.in { opacity: 1; transform: none; }
 .d1 { transition-delay: 0.09s; }
 .d2 { transition-delay: 0.18s; }
 .d3 { transition-delay: 0.27s; }
@@ -553,8 +557,27 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .progress-step.active { color: var(--ink); border-top-color: var(--moss); }
 .progress-step.done { color: var(--ink-2); border-top-color: var(--moss-2); }
 
-.pane { display: none; }
-.pane.active { display: block; animation: paneIn 0.5s var(--ease); }
+/* Without JS every step is shown as one plain form; with JS they page. */
+.pane { display: block; margin-bottom: 34px; }
+.js .pane { display: none; margin-bottom: 0; }
+.js .pane.active { display: block; animation: paneIn 0.5s var(--ease); }
+.js .pane[data-pane="5"] { margin-bottom: 0; }
+html:not(.js) .progress,
+html:not(.js) #formNav,
+html:not(.js) .pane[data-pane="2"],
+html:not(.js) .pane[data-pane="5"],
+html:not(.js) .pane[data-pane="4"] > h4,
+html:not(.js) #summary,
+html:not(.js) .form-error { display: none; }
+.nojs-note {
+  display: none;
+  margin-top: 26px;
+  padding: 18px 20px;
+  border-left: 2px solid var(--moss);
+  background: rgba(78, 91, 67, 0.06);
+  font-size: 0.94rem;
+}
+html:not(.js) .nojs-note { display: block; }
 @keyframes paneIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
 .pane > h4 {
   font-family: 'Inter', sans-serif;
@@ -816,7 +839,8 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .faq-ic::before { top: 6px; left: 0; width: 13px; height: 1px; }
 .faq-ic::after { left: 6px; top: 0; width: 1px; height: 13px; }
 .faq-q[aria-expanded="true"] .faq-ic::after { transform: rotate(90deg); opacity: 0; }
-.faq-a { overflow: hidden; height: 0; transition: height 0.45s var(--ease); }
+.faq-a { padding-top: 0; }
+.js .faq-a { overflow: hidden; height: 0; transition: height 0.45s var(--ease); }
 .faq-a .inner { padding: 0 0 26px; max-width: 660px; color: var(--ink-2); font-size: 0.97rem; }
 
 /* ---------- cta band ---------- */
@@ -1296,6 +1320,12 @@ button, input, select, textarea { font: inherit; color: inherit; }
               <button type="button" class="btn btn-ghost btn-sm" id="againBtn">Book another consultation</button>
             </div>
           </div>
+
+          <p class="nojs-note">
+            Online booking needs JavaScript enabled. To reserve a consultation right now,
+            please call the studio at <a href="tel:+12257610888" style="border-bottom:1px solid var(--line)">(225) 761-0888</a>,
+            Monday through Friday, 9:00 AM – 5:00 PM.
+          </p>
 
           <div class="form-nav" id="formNav">
             <button type="button" class="btn btn-ghost btn-sm" id="backBtn" style="visibility:hidden">Back</button>
